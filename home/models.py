@@ -26,6 +26,11 @@ class Category(models.Model):
         return self.name
    
 class Projects(models.Model):
+    PRIORITIES = (
+        ('high', 'High'),
+        ('medium', 'Medium'),
+        ('low', 'Low'),
+    )
     
     # I have to add a project category section here
     category = models.ForeignKey(Category, related_name="project", on_delete=models.CASCADE)
@@ -37,6 +42,8 @@ class Projects(models.Model):
     link = models.TextField()
     github = models.TextField(blank=True)
     skills = models.ManyToManyField(Skills, related_name="projects")
+    priority = models.CharField(choices=PRIORITIES, default='low')
+    
     
     def __str__(self):
         return self.project_title
